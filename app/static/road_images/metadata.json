@@ -1,0 +1,35 @@
+{
+  "LOW": [
+    { "image": "low_1.png", "vehicle_count": 7, "queue_length": 2 },
+    { "image": "low_2.png", "vehicle_count": 10, "queue_length": 3 },
+    { "image": "low_3.png", "vehicle_count": 8, "queue_length": 2 },
+    { "image": "low_4.png", "vehicle_count": 5, "queue_length": 1 },
+    { "image": "low_5.png", "vehicle_count": 8, "queue_length": 2 },
+    { "image": "low_6.png", "vehicle_count": 6, "queue_length": 1 },
+    { "image": "low_7.png", "vehicle_count": 7, "queue_length": 2 },
+    { "image": "low_8.png", "vehicle_count": 9, "queue_length": 2 },
+    { "image": "low_9.png", "vehicle_count": 6, "queue_length": 1 }
+  ],
+  "MEDIUM": [
+    { "image": "medium_1.png", "vehicle_count": 30, "queue_length": 15 },
+    { "image": "medium_2.png", "vehicle_count": 36, "queue_length": 20 },
+    { "image": "medium_3.png", "vehicle_count": 42, "queue_length": 24 },
+    { "image": "medium_4.png", "vehicle_count": 27, "queue_length": 13 },
+    { "image": "medium_5.png", "vehicle_count": 45, "queue_length": 26 },
+    { "image": "medium_6.png", "vehicle_count": 39, "queue_length": 22 },
+    { "image": "medium_7.png", "vehicle_count": 44, "queue_length": 25 },
+    { "image": "medium_8.png", "vehicle_count": 37, "queue_length": 21 },
+    { "image": "medium_9.png", "vehicle_count": 29, "queue_length": 15 }
+  ],
+  "HIGH": [
+    { "image": "high_1.png", "vehicle_count": 76, "queue_length": 51 },
+    { "image": "high_2.png", "vehicle_count": 80, "queue_length": 55 },
+    { "image": "high_3.png", "vehicle_count": 72, "queue_length": 47 },
+    { "image": "high_4.png", "vehicle_count": 79, "queue_length": 53 },
+    { "image": "high_5.png", "vehicle_count": 82, "queue_length": 56 },
+    { "image": "high_6.png", "vehicle_count": 73, "queue_length": 48 },
+    { "image": "high_7.png", "vehicle_count": 78, "queue_length": 52 },
+    { "image": "high_8.png", "vehicle_count": 70, "queue_length": 46 },
+    { "image": "high_9.png", "vehicle_count": 74, "queue_length": 49 }
+  ]
+}

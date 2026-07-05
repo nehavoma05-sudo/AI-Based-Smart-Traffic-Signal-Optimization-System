@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+pydantic
+opencv-python
+numpy
+ultralytics
+python-dotenv
