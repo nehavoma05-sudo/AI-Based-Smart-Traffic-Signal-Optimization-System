@@ -15,12 +15,8 @@ https://github.com/user-attachments/assets/55c79de9-2152-4288-bfbf-1c1bbea3f8bc
 ## 📸 Project Screenshots
 
 ### 🚦 Live Traffic Dashboard
+<img width="1917" height="862" alt="Screenshot 2026-08-02 162806" src="https://github.com/user-attachments/assets/1b8edc21-07d4-4bc4-b073-f63a4a0fbb92" />
 
-<!-- Add your dashboard screenshot here -->
-
-<p align="center">
-  <img src="YOUR_DASHBOARD_SCREENSHOT_URL" alt="Traffic Dashboard" width="900"/>
-</p>
 
 ### 🚗 Traffic Detection & Analysis
 
