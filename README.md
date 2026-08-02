@@ -1,45 +1,83 @@
 # 🚦 AI-Based Dynamic Traffic Signal System
 
-An AI-powered dynamic traffic signal optimization system built using **FastAPI**, **MySQL**, **SQLAlchemy**, and **YOLOv8**.
+An AI-powered dynamic traffic signal optimization system built using **FastAPI, MySQL, SQLAlchemy, and YOLOv8**.
 
-The system monitors a four-road intersection using realistic traffic snapshot images, estimates traffic congestion, and dynamically assigns green signal timings to reduce waiting time and congestion.
-
----
-
-# Features
-
-- 🚗 Four-road intersection simulation
-  - ROAD_A
-  - ROAD_B
-  - ROAD_C
-  - ROAD_D
-
--  Uses realistic traffic snapshot images categorized as:
-  - Low Traffic
-  - Medium Traffic
-  - High Traffic
-
--  YOLOv8-based vehicle detection
-
--  Dynamic traffic signal optimization
-
--  Congestion score calculation
-
--  Emergency vehicle priority
-
--  Accident simulation
-
--  Automatic green signal timing
-
--  Stores all traffic data and signal decisions in MySQL
-
--  Continuous signal controller
+The system monitors a four-road intersection using realistic traffic snapshot images, detects vehicles, estimates traffic congestion, and dynamically assigns green signal timings to reduce waiting time and congestion.
 
 ---
 
-# System Workflow
+## 🎥 Demo Video
 
-```
+https://github.com/user-attachments/assets/55c79de9-2152-4288-bfbf-1c1bbea3f8bc
+
+---
+
+## 📸 Project Screenshots
+
+### 🚦 Live Traffic Dashboard
+
+<!-- Add your dashboard screenshot here -->
+
+<p align="center">
+  <img src="YOUR_DASHBOARD_SCREENSHOT_URL" alt="Traffic Dashboard" width="900"/>
+</p>
+
+### 🚗 Traffic Detection & Analysis
+
+<!-- Add your YOLO / traffic analysis screenshot here -->
+
+<p align="center">
+  <img src="YOUR_TRAFFIC_DETECTION_SCREENSHOT_URL" alt="Traffic Detection" width="900"/>
+</p>
+
+### 🟢 Dynamic Signal Allocation
+
+<!-- Add your signal optimization screenshot here -->
+
+<p align="center">
+  <img src="YOUR_SIGNAL_SCREENSHOT_URL" alt="Dynamic Signal Allocation" width="900"/>
+</p>
+
+> **Note:** Replace the `YOUR_...` placeholders above with the GitHub image URLs or relative paths to your screenshots.
+
+---
+
+# 📌 Features
+
+* 🚗 Four-road intersection simulation
+
+  * `ROAD_A`
+  * `ROAD_B`
+  * `ROAD_C`
+  * `ROAD_D`
+
+* 🖼️ Realistic traffic snapshot images categorized into:
+
+  * Low Traffic
+  * Medium Traffic
+  * High Traffic
+
+* 🤖 YOLOv8-based vehicle detection
+
+* 📊 Dynamic traffic signal optimization
+
+* 📈 Congestion score calculation
+
+* 🚑 Emergency vehicle priority
+
+* 🚨 Accident simulation
+
+* 🟢 Automatic green signal timing
+
+* 🗄️ Stores traffic data and signal decisions in MySQL
+
+* 🔄 Continuous signal controller
+
+---
+
+# 🔄 System Workflow
+
+```text
 Traffic Images
         │
         ▼
@@ -73,13 +111,32 @@ Repeat Continuously
 
 ---
 
-# Traffic Images
+# 🚦 How the System Works
+
+The system simulates a four-road intersection where traffic conditions continuously change.
+
+For every signal cycle:
+
+1. Traffic snapshots are selected for all four roads.
+2. YOLOv8 detects vehicles from the selected images.
+3. Vehicle count and queue length are estimated.
+4. A congestion score is calculated for each road.
+5. Accident and emergency vehicle conditions are considered.
+6. The road with the highest priority is selected.
+7. Green signal duration is assigned dynamically.
+8. Traffic data and signal decisions are stored in MySQL.
+9. The dashboard is updated.
+10. The process repeats continuously.
+
+---
+
+# 🖼️ Traffic Images
 
 Instead of generating artificial road images, the project uses a collection of realistic road traffic images.
 
 Images are organized into three traffic density categories:
 
-```
+```text
 app/
 └── static/
     └── road_images/
@@ -91,42 +148,170 @@ app/
 
 Each image has corresponding metadata:
 
-- expected vehicle count
-- expected queue length
+* Expected vehicle count
+* Expected queue length
 
 During every signal cycle:
 
-- a random image is selected
-- copied to `generated_snapshots`
-- analyzed using YOLO
-- traffic statistics are generated
-- congestion score is calculated
+* A random image is selected.
+* The image is copied to `generated_snapshots`.
+* YOLOv8 analyzes the image.
+* Traffic statistics are generated.
+* Congestion score is calculated.
 
 ---
 
-# Database
+# 🤖 YOLOv8 Vehicle Detection
 
-Database Name
+The system uses **YOLOv8** to detect vehicles in traffic snapshots.
 
+Detected objects can include common road vehicles such as:
+
+* 🚗 Cars
+* 🚌 Buses
+* 🚚 Trucks
+* 🏍️ Motorcycles
+
+The detected vehicles contribute to the traffic statistics used by the signal optimization system.
+
+---
+
+# 📊 Congestion Score
+
+The congestion score is calculated using normalized vehicle count and queue length.
+
+### Normalization
+
+```text
+normalized_vehicle_count =
+vehicle_count / 100
+
+normalized_queue_length =
+queue_length / 70
 ```
+
+### Base Congestion Score
+
+```text
+Congestion Score =
+0.6 × normalized_vehicle_count
++
+0.4 × normalized_queue_length
+```
+
+### Additional Rules
+
+* Accident detected → `+0.15`
+* Emergency vehicle detected → Congestion Score = `1.0`
+
+The final score is clamped between:
+
+```text
+0 and 1
+```
+
+---
+
+# 🟢 Dynamic Green Signal Timing
+
+The green signal duration is determined according to the congestion score.
+
+| Congestion Score  | Green Time |
+| ----------------- | ---------- |
+| `< 0.30`          | 20 seconds |
+| `0.30 – 0.59`     | 35 seconds |
+| `≥ 0.60`          | 50 seconds |
+| Emergency Vehicle | 60 seconds |
+
+The road with the highest priority is selected for the next green signal cycle.
+
+---
+
+# 🚑 Emergency Vehicle Priority
+
+Emergency vehicles receive the highest priority.
+
+When an emergency vehicle condition is detected:
+
+```text
+Congestion Score = 1.0
+```
+
+This ensures that the corresponding road is prioritized by the signal controller.
+
+The system can therefore simulate emergency situations where normal traffic optimization is overridden to provide faster passage.
+
+---
+
+# 🚨 Accident Simulation
+
+The system supports accident simulation for individual roads.
+
+When an accident is detected:
+
+```text
+Congestion Score += 0.15
+```
+
+The additional congestion factor influences the signal priority calculation.
+
+---
+
+# 🔄 Continuous Signal Controller
+
+The controller continuously performs the following sequence:
+
+```text
+1. Select random traffic images
+        ↓
+2. Analyze images using YOLOv8
+        ↓
+3. Calculate traffic statistics
+        ↓
+4. Calculate congestion scores
+        ↓
+5. Select highest-priority road
+        ↓
+6. Assign green signal
+        ↓
+7. Wait for assigned green time
+        ↓
+8. Generate next traffic scenario
+        ↓
+9. Repeat
+```
+
+The controller can be started and stopped through API endpoints.
+
+---
+
+# 🗄️ Database
+
+## Database Name
+
+```text
 smart_traffic_db
 ```
 
-Create database
+### Create Database
 
 ```sql
 CREATE DATABASE smart_traffic_db;
 ```
 
-Connection URL
+### Connection URL
 
-```
+```text
 mysql+pymysql://root:YOUR_PASSWORD@localhost:3306/smart_traffic_db
 ```
 
-Environment Variables
+---
 
-```
+# ⚙️ Environment Variables
+
+Create a `.env` file and configure:
+
+```env
 DB_USER=root
 DB_PASSWORD=YOUR_PASSWORD
 DB_HOST=localhost
@@ -138,74 +323,26 @@ YOLO_MODEL_PATH=yolov8s.pt
 
 ---
 
-# Traffic Data
+# 📋 Traffic Data
 
-Each road stores
+For each road, the system stores traffic-related information such as:
 
-- Road ID
-- Vehicle Count
-- Queue Length
-- Waiting Time
-- Congestion Score
-- Accident Flag
-- Emergency Vehicle Flag
-- Snapshot Path
+* Road ID
+* Vehicle Count
+* Queue Length
+* Waiting Time
+* Congestion Score
+* Accident Flag
+* Emergency Vehicle Flag
+* Snapshot Path
 
----
-
-# Congestion Score
-
-```
-normalized_vehicle_count =
-vehicle_count / 100
-
-normalized_queue_length =
-queue_length / 70
-
-Congestion Score =
-0.6 × normalized_vehicle_count
-+
-0.4 × normalized_queue_length
-```
-
-Additional Rules
-
-- Accident detected → +0.15
-- Emergency vehicle → Congestion Score = 1.0
-
-Final score is clamped between **0** and **1**.
+Traffic information and signal decisions are persisted in **MySQL** using **SQLAlchemy**.
 
 ---
 
-# Green Signal Timing
+# 📁 Project Structure
 
-| Congestion Score | Green Time |
-|-----------------|-----------|
-| < 0.30 | 20 sec |
-| 0.30 – 0.59 | 35 sec |
-| ≥ 0.60 | 50 sec |
-| Emergency Vehicle | 60 sec |
-
----
-
-# Continuous Controller
-
-The controller continuously performs the following:
-
-1. Select random traffic images
-2. Analyze images using YOLO
-3. Calculate congestion score
-4. Select highest priority road
-5. Assign green signal
-6. Wait for green time
-7. Generate next traffic scenario
-8. Repeat
-
----
-
-# Folder Structure
-
-```
+```text
 app/
 │
 ├── main.py
@@ -240,91 +377,114 @@ app/
 
 ---
 
-# Installation
+# 🛠️ Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
+
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-YOLO automatically downloads
+YOLOv8 automatically downloads:
 
-```
+```text
 yolov8s.pt
 ```
 
-during first execution.
+during the first execution if the model is not already available.
 
 ---
 
-# Run
+# ▶️ Run the Project
+
+Start the FastAPI server:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Swagger UI
+The API will be available at:
 
+```text
+http://127.0.0.1:8000
 ```
+
+---
+
+# 📚 API Documentation
+
+FastAPI automatically provides interactive Swagger documentation.
+
+Open:
+
+```text
 http://127.0.0.1:8000/docs
 ```
 
 ---
 
-# API Flow
+# 🔌 API Flow
 
-1.
+### 1. Generate Traffic Snapshots
 
-```
+```http
 POST /snapshots/generate
 ```
 
-Randomly selects traffic images and prepares current road snapshots.
+Randomly selects traffic images and prepares the current road snapshots.
 
 ---
 
-2.
+### 2. Analyze Snapshots
 
-```
+```http
 POST /snapshots/analyze
 ```
 
-Runs YOLO on current snapshots and stores traffic information.
+Runs YOLOv8 on the current snapshots and stores traffic information.
 
 ---
 
-3.
+### 3. Get Latest Traffic Data
 
-```
+```http
 GET /traffic/latest
 ```
 
-Returns latest traffic statistics.
+Returns the latest traffic statistics for the roads.
 
 ---
 
-4.
+### 4. Run Next Signal Cycle
 
-```
+```http
 POST /signal/next-cycle
 ```
 
-Calculates congestion score and assigns the next green signal.
+Calculates congestion scores and assigns the next green signal.
 
 ---
 
-5.
+### 5. Live Dashboard
 
-```
+```http
 GET /dashboard/live
 ```
 
-Returns complete dashboard information.
+Returns complete dashboard information, including traffic conditions and current signal state.
 
 ---
 
-6.
+### 6. Start Continuous Controller
 
-```
+```http
 POST /signal/start
 ```
 
@@ -332,49 +492,90 @@ Starts continuous traffic signal optimization.
 
 ---
 
-7.
+### 7. Check Controller Status
 
-```
+```http
 GET /signal/status
 ```
 
-Returns
+Returns:
 
-- Active Road
-- Green Time
-- Remaining Time
-- Running Status
+* Active Road
+* Green Time
+* Remaining Time
+* Running Status
 
 ---
 
-8.
+### 8. Stop Controller
 
-```
+```http
 POST /signal/stop
 ```
 
-Stops the controller.
+Stops the continuous traffic signal controller.
 
 ---
 
-# Technologies Used
+# 🧰 Technologies Used
 
-- FastAPI
-- MySQL
-- SQLAlchemy
-- YOLOv8
-- OpenCV
-- NumPy
-- PyMySQL
-- Uvicorn
+| Technology     | Purpose                         |
+| -------------- | ------------------------------- |
+| **FastAPI**    | Backend REST API                |
+| **MySQL**      | Traffic and signal data storage |
+| **SQLAlchemy** | Database ORM                    |
+| **YOLOv8**     | Vehicle detection               |
+| **OpenCV**     | Image processing                |
+| **NumPy**      | Numerical calculations          |
+| **PyMySQL**    | MySQL database connectivity     |
+| **Uvicorn**    | ASGI server                     |
 
 ---
 
-# Future Improvements
+# 🎯 Key Highlights
 
-- Train a custom YOLO model for improved traffic detection.
-- Detect emergency vehicles directly using YOLO.
-- Integrate live CCTV camera feeds.
-- Real-time traffic prediction using machine learning.
-- Deploy the backend on cloud infrastructure.
-- Integrate adaptive signal timing with real-world traffic controllers.
+### AI-Based Vehicle Detection
+
+YOLOv8 processes realistic traffic images to estimate vehicle density.
+
+### Dynamic Signal Allocation
+
+Signal timing is dynamically determined based on traffic congestion rather than using fixed signal timings.
+
+### Priority-Based Optimization
+
+The road with the highest congestion priority receives the next green signal.
+
+### Emergency Handling
+
+Emergency vehicles receive priority over normal traffic conditions.
+
+### Persistent Traffic Data
+
+Traffic information and signal decisions are stored in MySQL for tracking and dashboard visualization.
+
+### Continuous Simulation
+
+The signal controller continuously generates new traffic scenarios and updates signal decisions.
+
+---
+
+# 🚀 Future Improvements
+
+* Train a custom YOLO model specifically for traffic detection.
+* Detect emergency vehicles directly using YOLO.
+* Integrate live CCTV camera feeds.
+* Implement real-time traffic prediction using machine learning.
+* Deploy the backend on cloud infrastructure.
+* Integrate adaptive signal timing with real-world traffic controllers.
+* Add historical traffic analytics and visualization.
+* Add traffic forecasting for upcoming signal cycles.
+* Implement reinforcement learning for advanced signal optimization.
+
+---
+
+# 👩‍💻 Project Objective
+
+The primary objective of this project is to demonstrate how **computer vision, backend APIs, database systems, and dynamic decision-making** can be combined to build an intelligent traffic signal optimization system.
+
+Instead of relying on fixed signal timings, the system continuously analyzes traffic conditions and dynamically allocates green time according to the current traffic situation.
