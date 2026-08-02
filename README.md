@@ -20,21 +20,13 @@ https://github.com/user-attachments/assets/55c79de9-2152-4288-bfbf-1c1bbea3f8bc
 
 ### 🚗 Traffic Detection & Analysis
 
-<!-- Add your YOLO / traffic analysis screenshot here -->
+<img width="1880" height="862" alt="Screenshot 2026-08-02 162845" src="https://github.com/user-attachments/assets/f6655cd1-d018-474f-b533-da1f8df24bc1" />
 
-<p align="center">
-  <img src="YOUR_TRAFFIC_DETECTION_SCREENSHOT_URL" alt="Traffic Detection" width="900"/>
-</p>
 
 ### 🟢 Dynamic Signal Allocation
 
-<!-- Add your signal optimization screenshot here -->
+<img width="1891" height="865" alt="Screenshot 2026-08-02 162820" src="https://github.com/user-attachments/assets/dce74ea7-a4d1-4229-9797-61b43da77730" />
 
-<p align="center">
-  <img src="YOUR_SIGNAL_SCREENSHOT_URL" alt="Dynamic Signal Allocation" width="900"/>
-</p>
-
-> **Note:** Replace the `YOUR_...` placeholders above with the GitHub image URLs or relative paths to your screenshots.
 
 ---
 
